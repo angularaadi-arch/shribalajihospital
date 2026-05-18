@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Balaji Hospital - Pratapgarh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Rajdhani:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #c8102e;
+      --red-dark: #8b0000;
+      --red-glow: #ff2244;
+      --gold: #d4a017;
+      --gold-light: #f5d070;
+      --cream: #fff8f0;
+      --navy: #0a1628;
+      --navy-mid: #0d1f3c;
+      --white: #ffffff;
+      --text-light: #e8e0d5;
+      --glass: rgba(255,255,255,0.07);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ===== PARTICLES CANVAS ===== */
+    #particles-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212,160,23,0.3);
+      animation: slideDown 0.8s ease forwards;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-logo .cross-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 20px rgba(200,16,46,0.6);
+      animation: pulse-glow 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse-glow {
+      0%,100% { box-shadow: 0 0 20px rgba(200,16,46,0.6); }
+      50% { box-shadow: 0 0 40px rgba(200,16,46,0.9), 0 0 60px rgba(200,16,46,0.4); }
+    }
+
+    .nav-title { line-height: 1.1; }
+    .nav-title h1 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); letter-spacing: 1px; }
+    .nav-title span { font-size: 0.72rem; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; }
+
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 15px rgba(200,16,46,0.4);
+      transition: all 0.3s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(200,16,46,0.6) !important; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(200,16,46,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(212,160,23,0.08) 0%, transparent 60%),
+        linear-gradient(135deg, #0a1628 0%, #0d1f3c 50%, #0a1628 100%);
+    }
+
+    /* Animated grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212,160,23,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,160,23,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 130px 60px 80px;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212,160,23,0.15);
+      border: 1px solid rgba(212,160,23,0.4);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 8px;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .hero h1 .red { color: var(--red); }
+    .hero h1 .gold { color: var(--gold); }
+
+    .hero-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      animation: fadeInUp 1s ease 0.5s both;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--gold-light);
+      font-weight: 500;
+      margin-bottom: 28px;
+      animation: fadeInUp 1s ease 0.6s both;
+      letter-spacing: 1px;
+    }
+
+    .hero-doctor-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 14px 22px;
+      border-radius: 16px;
+      margin-bottom: 36px;
+      animation: fadeInUp 1s ease 0.7s both;
+    }
+
+    .doctor-avatar {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      border: 3px solid var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(200,16,46,0.5);
+    }
+
+    .doctor-info h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+    .doctor-info p { font-size: 0.8rem; color: var(--text-light); letter-spacing: 1px; }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease 0.9s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.4s;
+      box-shadow: 0 6px 25px rgba(200,16,46,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(200,16,46,0.65); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.4s;
+    }
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(212,160,23,0.4);
+    }
+
+    /* Hero 3D rotating cross */
+    .hero-visual {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .medical-orb {
+      width: 420px;
+      height: 420px;
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .orb-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%,
+        rgba(200,16,46,0.25) 0%,
+        rgba(13,31,60,0.9) 60%,
+        rgba(10,22,40,0.95) 100%);
+      border: 2px solid rgba(212,160,23,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 60px rgba(200,16,46,0.2),
+        0 0 120px rgba(200,16,46,0.1),
+        inset 0 0 80px rgba(200,16,46,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .orb-inner::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(transparent 0deg, rgba(212,160,23,0.08) 60deg, transparent 120deg);
+      animation: orbSpin 8s linear infinite;
+    }
+
+    @keyframes orbSpin { to { transform: rotate(360deg); } }
+
+    /* Orbiting rings */
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid;
+      top: 50%; left: 50%;
+      transform-style: preserve-3d;
+    }
+
+    .ring-1 {
+      width: 480px; height: 480px;
+      margin: -240px 0 0 -240px;
+      border-color: rgba(200,16,46,0.25);
+      animation: ringRotate1 12s linear infinite;
+    }
+    .ring-2 {
+      width: 540px; height: 540px;
+      margin: -270px 0 0 -270px;
+      border-color: rgba(212,160,23,0.2);
+      animation: ringRotate2 18s linear infinite reverse;
+    }
+    .ring-3 {
+      width: 600px; height: 600px;
+      margin: -300px 0 0 -300px;
+      border-color: rgba(200,16,46,0.12);
+      animation: ringRotate1 25s linear infinite;
+    }
+
+    @keyframes ringRotate1 { to { transform: rotate3d(1,0.5,0,360deg); } }
+    @keyframes ringRotate2 { to { transform: rotate3d(0.5,1,0.2,360deg); } }
+
+    /* Icons on orb */
+    .orb-icons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .orb-icon {
+      width: 70px; height: 70px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      transition: all 0.4s;
+      backdrop-filter: blur(5px);
+      animation: iconFloat var(--delay, 3s) ease-in-out infinite;
+      cursor: default;
+    }
+
+    @keyframes iconFloat {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+
+    .orb-icon:hover {
+      background: rgba(200,16,46,0.2);
+      border-color: var(--red);
+      transform: scale(1.15) !important;
+      box-shadow: 0 0 20px rgba(200,16,46,0.4);
+    }
+
+    /* ===== STATS STRIP ===== */
+    .stats-strip {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(135deg, rgba(200,16,46,0.9), rgba(139,0,0,0.95));
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .stat-item {
+      text-align: center;
+      animation: countUp 1s ease both;
+    }
+
+    .stat-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .stat-item .label {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 50px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* ===== SECTION BASE ===== */
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 90px 60px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-label::before, .section-label::after {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .section-title .accent { color: var(--red); }
+    .section-desc {
+      color: var(--text-light);
+      font-size: 1rem;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 50px;
+    }
+
+    /* ===== SPECIALTIES ===== */
+    .specialties-bg {
+      background:
+        radial-gradient(ellipse 60% 50% at 0% 50%, rgba(212,160,23,0.06) 0%, transparent 60%),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);
+    }
+
+    .spec-header { text-align: center; }
+    .spec-header .section-label { justify-content: center; }
+    .spec-header .section-desc { margin: 0 auto 50px; text-align: center; }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .spec-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      cursor: default;
+      transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .spec-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .spec-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .spec-card:hover::before { transform: scaleX(1); }
+
+    .spec-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(200,16,46,0.4);
+      background: rgba(200,16,46,0.08);
+      box-shadow: 0 20px 50px rgba(200,16,46,0.2), 0 0 30px rgba(200,16,46,0.1);
+    }
+
+    .spec-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      display: block;
+      transition: transform 0.4s;
+      filter: drop-shadow(0 0 8px rgba(212,160,23,0.3));
+    }
+
+    .spec-card:hover .spec-icon { transform: scale(1.2) rotate(5deg); }
+
+    .spec-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .spec-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+    /* ===== DOCTOR SECTION ===== */
+    .doctor-section {
+      background: linear-gradient(135deg, rgba(13,31,60,0.8), rgba(10,22,40,0.9));
+    }
+
+    .doctor-flex {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .doctor-visual {
+      flex: 0 0 auto;
+      position: relative;
+    }
+
+    .doc-frame {
+      width: 320px;
+      height: 380px;
+      background: linear-gradient(135deg, rgba(200,16,46,0.15), rgba(13,31,60,0.9));
+      border-radius: 24px;
+      border: 2px solid rgba(212,160,23,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(200,16,46,0.2);
+    }
+
+    .doc-frame::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(transparent 0deg, rgba(212,160,23,0.06) 60deg, transparent 120deg);
+      animation: orbSpin 10s linear infinite;
+    }
+
+    .doc-emoji {
+      font-size: 7rem;
+      position: relative;
+      z-index: 2;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(200,16,46,0.4));
+    }
+
+    .doc-badge {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 8px 20px;
+      border-radius: 30px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .doc-corner {
+      position: absolute;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      padding: 10px 16px;
+      font-size: 1.2rem;
+      border-radius: 12px;
+    }
+    .doc-corner.tl { top: -10px; left: -10px; }
+    .doc-corner.br { bottom: -10px; right: -10px; }
+
+    .doctor-info-main { flex: 1; min-width: 280px; }
+
+    .doctor-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .doctor-qual {
+      font-size: 1rem;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+
+    .doctor-spec-tag {
+      display: inline-block;
+      background: rgba(200,16,46,0.15);
+      border: 1px solid rgba(200,16,46,0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    .doctor-about {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .doctor-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .skill-tag {
+      background: var(--glass);
+      border: 1px solid rgba(212,160,23,0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s;
+    }
+
+    .skill-tag:hover {
+      background: rgba(212,160,23,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ===== APPOINTMENT ===== */
+    .appointment-section {
+      background: linear-gradient(135deg, rgba(200,16,46,0.08), rgba(10,22,40,0.9));
+    }
+
+    .appt-flex {
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .appt-info { flex: 1; min-width: 280px; }
+    .appt-form-wrap { flex: 1; min-width: 280px; }
+
+    .appt-form {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 36px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .form-group {
+      flex: 1;
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--red);
+      background: rgba(200,16,46,0.08);
+      box-shadow: 0 0 15px rgba(200,16,46,0.2);
+    }
+
+    .form-group select option { background: var(--navy); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s;
+      box-shadow: 0 6px 20px rgba(200,16,46,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(200,16,46,0.6);
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      transition: all 0.3s;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(212,160,23,0.4);
+      transform: translateX(8px);
+    }
+
+    .contact-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(200,16,46,0.35);
+    }
+
+    .contact-text h4 { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .contact-text p { font-size: 0.95rem; color: var(--text-light); }
+
+    /* ===== WHY US ===== */
+    .why-section {
+      background: linear-gradient(180deg, var(--navy-mid), var(--navy));
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .why-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 50% 0%, rgba(200,16,46,0.1), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .why-card:hover::after { opacity: 1; }
+    .why-card:hover { transform: translateY(-8px); border-color: rgba(200,16,46,0.3); }
+
+    .why-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+    .why-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+    .why-text { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+
+    /* ===== TIMING SECTION ===== */
+    .timing-section {
+      background: linear-gradient(135deg, rgba(200,16,46,0.06), var(--navy));
+    }
+
+    .timing-cards {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .timing-card {
+      flex: 1; min-width: 200px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .timing-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(212,160,23,0.15);
+    }
+
+    .timing-icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .timing-day { font-weight: 700; color: var(--gold); font-size: 1rem; margin-bottom: 6px; letter-spacing: 1px; }
+    .timing-hours { font-size: 1.4rem; font-weight: 600; }
+    .timing-status {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 15px;
+      font-size: 0.75rem;
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+    .open { background: rgba(0,200,100,0.15); color: #00c864; border: 1px solid rgba(0,200,100,0.3); }
+    .closed { background: rgba(200,16,46,0.15); color: var(--red); border: 1px solid rgba(200,16,46,0.3); }
+
+    /* ===== MARQUEE STRIP ===== */
+    .marquee-strip {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      padding: 16px 0;
+      overflow: hidden;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      position: relative;
+      z-index: 2;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+    }
+    .marquee-item span { color: var(--gold-light); font-size: 1.1rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, var(--navy-mid), #050d1a);
+      padding: 60px 60px 30px;
+      border-top: 1px solid rgba(212,160,23,0.3);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+    }
+
+    .social-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(200,16,46,0.4);
+    }
+
+    .footer-col h3 {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    .footer-col ul li:hover { color: var(--gold); transform: translateX(4px); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+    .footer-bottom .dev-credit { color: var(--gold); font-weight: 600; }
+
+    /* ===== EMERGENCY STRIP ===== */
+    .emergency-banner {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      animation: slideInRight 0.8s ease 2s both;
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(120px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .emergency-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white;
+      padding: 14px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 30px rgba(200,16,46,0.6);
+      animation: pulse-glow 2s infinite;
+    }
+
+    .emergency-btn .pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50px;
+      border: 2px solid var(--red);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.23,1,0.32,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .hero-content { padding: 110px 24px 60px; max-width: 100%; }
+      .hero-visual { display: none; }
+      section { padding: 60px 24px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stats-strip { padding: 20px; }
+      .doctor-flex { flex-direction: column; }
+      .doc-frame { width: 100%; }
+      .form-row { flex-direction: column; }
+      footer { padding: 40px 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- EMERGENCY BUTTON -->
+<div class="emergency-banner">
+  <a href="tel:+919876543210" class="emergency-btn" style="position:relative;">
+    <div class="pulse-ring"></div>
+    🚨 Emergency: Call Now
+  </a>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="cross-icon">🏥</div>
+    <div class="nav-title">
+      <h1>Shree Balaji Hospital</h1>
+      <span>Multi-Speciality • Pratapgarh</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#specialties">Services</a>
+    <a href="#doctor">Doctor</a>
+    <a href="#timing">Timing</a>
+    <a href="#appointment" class="nav-cta">📅 Book Appointment</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span>
+      Multi-Speciality Healthcare
+    </div>
+
+    <h1>
+      <span class="gold">Shree Balaji</span><br>
+      <span class="red">Hospital</span>
+    </h1>
+
+    <p class="hero-sub">श्रेष्ठ स्वास्थ्य सेवा — आपके द्वार पर</p>
+    <p class="hero-tagline">✦ Healing with Compassion, Excellence with Care ✦</p>
+
+    <div class="hero-doctor-card">
+      <div class="doctor-avatar">👨‍⚕️</div>
+      <div class="doctor-info">
+        <h3>Dr. Ankit Pandey</h3>
+        <p>BAMS • General Physician</p>
+        <p style="color:var(--gold);font-size:0.78rem;margin-top:2px;">⭐ Direct Consultant</p>
+      </div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#appointment" class="btn-primary">📅 Book Appointment</a>
+      <a href="#specialties" class="btn-secondary">🔬 Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="medical-orb">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="orb-inner">
+        <div class="orb-icons">
+          <div class="orb-icon" style="--delay:2.5s" title="Cardiology">❤️‍🩺</div>
+          <div class="orb-icon" style="--delay:3s" title="Surgery">🔬</div>
+          <div class="orb-icon" style="--delay:3.5s" title="Pediatrics">🍼</div>
+          <div class="orb-icon" style="--delay:2s" title="Radiology">🩻</div>
+          <div class="orb-icon" style="--delay:4s; background:rgba(200,16,46,0.15); border-color:rgba(200,16,46,0.4);" title="Balaji Hospital">🏥</div>
+          <div class="orb-icon" style="--delay:3.2s" title="Pharmacy">💊</div>
+          <div class="orb-icon" style="--delay:2.8s" title="Neurology">🧠</div>
+          <div class="orb-icon" style="--delay:3.8s" title="Orthopedics">🦴</div>
+          <div class="orb-icon" style="--delay:2.2s" title="Laboratory">🧪</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>🏥</span> Shree Balaji Hospital</div>
+    <div class="marquee-item"><span>👨‍⚕️</span> Dr. Ankit Pandey BAMS</div>
+    <div class="marquee-item"><span>❤️</span> Compassionate Care</div>
+    <div class="marquee-item"><span>🔬</span> Advanced Treatment</div>
+    <div class="marquee-item"><span>💊</span> In-House Pharmacy</div>
+    <div class="marquee-item"><span>🩺</span> General Medicine</div>
+    <div class="marquee-item"><span>🚑</span> 24/7 Emergency</div>
+    <div class="marquee-item"><span>📍</span> Jahanabad, Pratapgarh</div>
+    <!-- Duplicate for infinite -->
+    <div class="marquee-item"><span>🏥</span> Shree Balaji Hospital</div>
+    <div class="marquee-item"><span>👨‍⚕️</span> Dr. Ankit Pandey BAMS</div>
+    <div class="marquee-item"><span>❤️</span> Compassionate Care</div>
+    <div class="marquee-item"><span>🔬</span> Advanced Treatment</div>
+    <div class="marquee-item"><span>💊</span> In-House Pharmacy</div>
+    <div class="marquee-item"><span>🩺</span> General Medicine</div>
+    <div class="marquee-item"><span>🚑</span> 24/7 Emergency</div>
+    <div class="marquee-item"><span>📍</span> Jahanabad, Pratapgarh</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <span class="num">5000+</span>
+    <span class="label">Happy Patients</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="num">10+</span>
+    <span class="label">Specialities</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="num">24/7</span>
+    <span class="label">Emergency Care</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="num">100%</span>
+    <span class="label">Patient Trust</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="num">1</span>
+    <span class="label">Expert Doctor</span>
+  </div>
+</div>
+
+<!-- SPECIALTIES -->
+<section class="specialties-bg" id="specialties">
+  <div class="spec-header reveal">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Multi-Speciality <span class="accent">Departments</span></h2>
+    <p class="section-desc">Comprehensive healthcare services under one roof, delivered with modern facilities and traditional Ayurvedic wisdom.</p>
+  </div>
+
+  <div class="specs-grid">
+    <div class="spec-card reveal"><span class="spec-icon">🩺</span><div class="spec-name">General Medicine</div><div class="spec-desc">Complete primary care & diagnosis</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">❤️‍🩺</span><div class="spec-name">Cardiology</div><div class="spec-desc">Heart health & cardiac monitoring</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🧠</span><div class="spec-name">Neurology</div><div class="spec-desc">Brain & nervous system care</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🦴</span><div class="spec-name">Orthopedics</div><div class="spec-desc">Bone, joint & muscle treatment</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🍼</span><div class="spec-name">Pediatrics</div><div class="spec-desc">Child health & development</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🩻</span><div class="spec-name">Radiology</div><div class="spec-desc">X-Ray, ECG & diagnostics</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🌿</span><div class="spec-name">Ayurveda</div><div class="spec-desc">Ancient holistic healing</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🧪</span><div class="spec-name">Pathology Lab</div><div class="spec-desc">Blood tests & reports</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">💊</span><div class="spec-name">Pharmacy</div><div class="spec-desc">In-house medicine dispensary</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🚑</span><div class="spec-name">Emergency</div><div class="spec-desc">24/7 urgent care services</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🩹</span><div class="spec-name">Minor Surgery</div><div class="spec-desc">Wound care & procedures</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🏃</span><div class="spec-name">Physiotherapy</div><div class="spec-desc">Recovery & rehabilitation</div></div>
+  </div>
+</section>
+
+<!-- DOCTOR SECTION -->
+<section class="doctor-section" id="doctor">
+  <div class="doctor-flex">
+    <div class="doctor-visual reveal">
+      <div class="doc-corner tl">🏅</div>
+      <div class="doc-corner br">⚕️</div>
+      <div class="doc-frame">
+        <div class="doc-emoji">👨‍⚕️</div>
+        <div class="doc-badge">BAMS Certified</div>
+        <p style="color:rgba(255,255,255,0.5); font-size:0.8rem; letter-spacing:1px; position:relative; z-index:2;">Direct Consultant</p>
+      </div>
+    </div>
+
+    <div class="doctor-info-main reveal">
+      <div class="section-label">Meet the Expert</div>
+      <h2 class="doctor-name">Dr. Ankit Pandey</h2>
+      <p class="doctor-qual">B.A.M.S. — Ayurvedic Medicine & Surgery</p>
+      <span class="doctor-spec-tag">👨‍⚕️ General Physician • Direct Consultant</span>
+
+      <p class="doctor-about">
+        Dr. Ankit Pandey is a dedicated and experienced General Physician with expertise in Ayurvedic medicine and modern healthcare practices. With a patient-first approach, he provides comprehensive medical care combining traditional Ayurvedic wisdom with contemporary treatment methods. He personally attends to every patient, ensuring individualized care and thorough consultations.
+      </p>
+
+      <div class="doctor-skills">
+        <span class="skill-tag">🌿 Ayurvedic Medicine</span>
+        <span class="skill-tag">🩺 General Medicine</span>
+        <span class="skill-tag">🌡️ Fever & Infections</span>
+        <span class="skill-tag">💪 Chronic Disease</span>
+        <span class="skill-tag">👶 Child Care</span>
+        <span class="skill-tag">🧘 Lifestyle Medicine</span>
+        <span class="skill-tag">💊 Clinical Pharmacology</span>
+        <span class="skill-tag">🩸 Diagnostic Care</span>
+      </div>
+
+      <a href="#appointment" class="btn-primary" style="text-decoration:none; display:inline-flex;">📅 Consult Dr. Pandey</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="reveal" style="text-align:center; margin-bottom:0;">
+    <div class="section-label" style="justify-content:center;">Why Choose Us</div>
+    <h2 class="section-title" style="text-align:center;">Why <span class="accent">Shree Balaji</span>?</h2>
+    <p class="section-desc" style="margin:0 auto 0; text-align:center;">Your health is our priority. Here's why thousands trust us.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🎯</span>
+      <div class="why-title">Expert Diagnosis</div>
+      <div class="why-text">Accurate diagnosis using modern & Ayurvedic methods for effective treatment.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💙</span>
+      <div class="why-title">Patient-First Care</div>
+      <div class="why-text">Every patient receives personal attention and compassionate care.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">⚡</span>
+      <div class="why-title">Fast Treatment</div>
+      <div class="why-text">Minimal waiting time with efficient consultation and quick recovery plans.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Affordable Fees</div>
+      <div class="why-text">Quality healthcare at reasonable prices for every family.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🏅</span>
+      <div class="why-title">Trusted Experience</div>
+      <div class="why-text">Years of trusted service to the Pratapgarh community.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🌿</span>
+      <div class="why-title">Holistic Approach</div>
+      <div class="why-text">Blend of modern medicine with ancient Ayurvedic healing wisdom.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMING SECTION -->
+<section class="timing-section" id="timing">
+  <div class="reveal">
+    <div class="section-label">OPD Hours</div>
+    <h2 class="section-title">Consultation <span class="accent">Timings</span></h2>
+    <p class="section-desc">Plan your visit according to our OPD schedule. Emergency services available 24/7.</p>
+  </div>
+
+  <div class="timing-cards">
+    <div class="timing-card reveal">
+      <div class="timing-icon">🌅</div>
+      <div class="timing-day">Mon – Sat</div>
+      <div class="timing-hours">9:00 AM – 1:00 PM</div>
+      <span class="timing-status open">✓ Morning OPD</span>
+    </div>
+    <div class="timing-card reveal">
+      <div class="timing-icon">🌆</div>
+      <div class="timing-day">Mon – Sat</div>
+      <div class="timing-hours">5:00 PM – 9:00 PM</div>
+      <span class="timing-status open">✓ Evening OPD</span>
+    </div>
+    <div class="timing-card reveal">
+      <div class="timing-icon">🕌</div>
+      <div class="timing-day">Sunday</div>
+      <div class="timing-hours">10:00 AM – 1:00 PM</div>
+      <span class="timing-status open">✓ Limited OPD</span>
+    </div>
+    <div class="timing-card reveal">
+      <div class="timing-icon">🚨</div>
+      <div class="timing-day">Emergency</div>
+      <div class="timing-hours">24 / 7</div>
+      <span class="timing-status open">✓ Always Available</span>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment-section" id="appointment">
+  <div class="appt-flex">
+    <div class="appt-info reveal">
+      <div class="section-label">Book Now</div>
+      <h2 class="section-title">Get an <span class="accent">Appointment</span></h2>
+      <p class="section-desc">Book your consultation with Dr. Ankit Pandey today. Quick and easy appointment scheduling.</p>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <h4>Address</h4>
+            <p>Lakshaman Pur Over Bridge,<br>Jahanabad Gauri Shankar Dhaam,<br>Kunda, Pratapgarh, U.P.</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-text">
+            <h4>OPD Timings</h4>
+            <p>Mon–Sat: 9AM–1PM & 5PM–9PM<br>Sunday: 10AM–1PM</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🚑</div>
+          <div class="contact-text">
+            <h4>Emergency</h4>
+            <p>24/7 Emergency Services Available</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="appt-form-wrap reveal">
+      <div class="appt-form">
+        <h3 class="form-title">📋 Book Your Appointment</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="आपका नाम">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Surname">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Session</label>
+            <select>
+              <option>Morning (9AM–1PM)</option>
+              <option>Evening (5PM–9PM)</option>
+              <option>Emergency</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Department</label>
+          <select>
+            <option>General Medicine</option>
+            <option>Ayurvedic Consultation</option>
+            <option>Pediatrics</option>
+            <option>Cardiology</option>
+            <option>Orthopedics</option>
+            <option>Emergency</option>
+            <option>Pathology / Lab</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Symptoms / Message</label>
+          <textarea placeholder="अपनी समस्या बताएं (Optional)"></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="handleBooking()">📅 Confirm Appointment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section style="padding: 0 60px 80px; position:relative; z-index:2;">
+  <div class="reveal" style="background:var(--glass); border:1px solid var(--glass-border); border-radius:24px; overflow:hidden; padding:32px; text-align:center;">
+    <div class="section-label" style="justify-content:center; margin-bottom:12px;">Find Us</div>
+    <h2 class="section-title" style="text-align:center; margin-bottom:8px;">Our <span class="accent">Location</span></h2>
+    <p style="color:var(--text-light); margin-bottom:24px; font-size:0.95rem;">📍 Lakshaman Pur Over Bridge, Jahanabad Gauri Shankar Dhaam, Kunda, Pratapgarh, Uttar Pradesh</p>
+    <a href="https://maps.google.com/?q=Pratapgarh+Uttar+Pradesh" target="_blank" class="btn-primary" style="display:inline-flex; text-decoration:none;">
+      🗺️ Get Directions on Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>🏥 Shree Balaji Hospital</h2>
+      <p>A trusted name in healthcare for the people of Pratapgarh. We combine modern medical expertise with traditional Ayurvedic wisdom to provide comprehensive, compassionate care.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">▶️</a>
+        <a href="#" class="social-btn">🐦</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li>🏠 Home</li>
+        <li>👨‍⚕️ About Doctor</li>
+        <li>🔬 Services</li>
+        <li>🕐 Timings</li>
+        <li>📅 Appointment</li>
+        <li>📍 Location</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Departments</h3>
+      <ul>
+        <li>🩺 General Medicine</li>
+        <li>🌿 Ayurveda</li>
+        <li>❤️ Cardiology</li>
+        <li>🦴 Orthopedics</li>
+        <li>🍼 Pediatrics</li>
+        <li>🧪 Pathology Lab</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 Shree Balaji Hospital, Pratapgarh. All rights reserved.</p>
+    <p>Direct: <strong style="color:var(--gold);">Dr. Ankit Pandey</strong> — BAMS General Physician</p>
+    <p>Designed & Developed by <span class="dev-credit">✨ Ashish Mishra</span></p>
+  </div>
+</footer>
+
+<script>
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let W, H;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+    this.opacity = Math.random() * 0.4 + 0.1;
+    this.color = Math.random() > 0.6
+      ? `rgba(212,160,23,${this.opacity})`
+      : `rgba(200,16,46,${this.opacity})`;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+
+  // Draw connections
+  particles.forEach((p, i) => {
+    particles.slice(i + 1).forEach(q => {
+      const dx = p.x - q.x, dy = p.y - q.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(212,160,23,${0.05 * (1 - dist / 100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    });
+  });
+
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal, .spec-card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, (entry.target.dataset.delay || 0) * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach((el, i) => {
+  el.dataset.delay = i % 6;
+  observer.observe(el);
+});
+
+// ===== APPOINTMENT BOOKING =====
+function handleBooking() {
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = '✅ Appointment Confirmed!';
+  btn.style.background = 'linear-gradient(135deg, #00c864, #009944)';
+  setTimeout(() => {
+    btn.textContent = '📅 Confirm Appointment';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// ===== NAVBAR SCROLL EFFECT =====
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(10,22,40,0.98)';
+    nav.style.borderBottomColor = 'rgba(212,160,23,0.5)';
+  } else {
+    nav.style.background = 'rgba(10,22,40,0.85)';
+    nav.style.borderBottomColor = 'rgba(212,160,23,0.3)';
+  }
+});
+
+// ===== COUNTER ANIMATION =====
+function animateCounters() {
+  document.querySelectorAll('.stat-item .num').forEach(el => {
+    const target = el.textContent;
+    const num = parseInt(target.replace(/\D/g, ''));
+    const suffix = target.replace(/[0-9]/g, '');
+    if (!num) return;
+    let current = 0;
+    const increment = num / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= num) { current = num; clearInterval(timer); }
+      el.textContent = Math.floor(current) + suffix;
+    }, 30);
+  });
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { animateCounters(); statsObserver.disconnect(); }
+  });
+});
+statsObserver.observe(document.querySelector('.stats-strip'));
+</script>
+</body>
+</html>
